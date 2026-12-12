@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLI Infrastructure Tools — Momentum Labs Docs</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; display: flex; min-height: 100vh; background: #0f172a; color: #e2e8f0; }
+    aside { width: 250px; background: #1e293b; padding: 24px; border-right: 1px solid #334155; }
+    aside h2 { font-size: 1.1rem; margin-top: 0; color: #38bdf8; }
+    aside ul { list-style: none; padding: 0; margin: 0; }
+    aside li { margin-bottom: 10px; }
+    aside a { color: #cbd5e1; text-decoration: none; font-size: 0.95rem; }
+    aside a.active, aside a:hover { color: #38bdf8; font-weight: 600; }
+    main { flex: 1; max-width: 820px; padding: 40px; line-height: 1.65; }
+    pre { background: #020617; padding: 16px; border-radius: 8px; overflow-x: auto; border: 1px solid #1e293b; }
+    code { font-family: ui-monospace, monospace; background: #1e293b; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #38bdf8; margin: 16px 0; padding-left: 16px; color: #94a3b8; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <aside>
+    <h2>Momentum Labs Docs</h2>
+    <ul><li><a href="./index.html">Overview &amp; Benchmarks</a></li>
+<li><a href="./cli-tools.html" class="active">CLI Infrastructure Tools</a></li>
+<li><a href="./storage-and-api.html">Storage &amp; REST Starter Kit</a></li></ul>
+  </aside>
+  <main><h1>CLI Infrastructure Tools</h1>
+<h2>1. EnvShield (<code>v1.1.0</code>)</h2>
+<p>Audit <code>.env</code> files, generate <code>.env.example</code> templates, scan for leaked AWS/Stripe/GitHub keys, and install Git pre-commit hooks.</p>
+<p>node bin/envshield.js template .env</p>
+<p>node bin/envshield.js check .env .env.example</p>
+<p>node bin/envshield.js scan .</p>
+<p>node bin/envshield.js hook .</p>
+<h2>2. NanoGate (<code>v1.0.0</code>)</h2>
+<p>Reverse-proxy API gateway with token-bucket rate limiting (<code>429 Retry-After</code>), Bearer auth, and HMAC-SHA256 webhook verification.</p>
+<p>node bin/nanogate.js --port 8080 --target-port 3000 --capacity 60 --refill 1</p>
+<h2>3. NanoCron (<code>v1.0.0</code>) &amp; NanoLog (<code>v1.0.0</code>)</h2>
+<p>Schedule 5-field cron tasks with exponential-backoff retries (<code>nanocron</code>) and tail NDJSON logs with rolling error-spike webhook alerts (<code>nanolog</code>).</p></main>
+</body>
+</html>
